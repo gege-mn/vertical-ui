@@ -134,10 +134,10 @@ vertical glyph and rule 9 applies.
 - The fixture's texts laid out with CoreText in 2,159 ways, each at many column
   lengths (2026-12-17): 52 had a stray bracket with the breaks as suggested,
   none with the breaks moved.
-- An engine that stands `Tr` up without the vertical glyph: Chromium, read in
-  its source (2026-12-17). Firefox's source turns the ordinary glyph instead,
-  and WebKit's does not list 《》 among the characters it stands up. On screen:
-  **untested**.
+- Engines that stand `Tr` up without the vertical glyph, read in their source:
+  Chromium (2026-12-17) and WebKit (0a1d005e6567, 2026-12-18), the latter for
+  U+3000 to U+303F and most full-width brackets. Firefox's source turns the
+  ordinary glyph instead. On screen: **untested**.
 - Fonts: of 228 Mongolian fonts with U+300A (2026-12-17), 35 had no `vert` glyph
   for it. None drew a bracket already turned; some do draw `?` or `!` so.
 - `.vui-together` and `.vui-sideways` in a browser: **untested**.
