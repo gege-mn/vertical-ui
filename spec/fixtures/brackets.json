@@ -1,0 +1,507 @@
+{
+  "about": "Cases for spec/brackets.md, for an implementation in any language. Offsets count UTF-16 code units and ends are exclusive. 'spans': no column breaks inside these stretches. 'breaks': where a column from lineStart ends when a line breaker suggests an offset. 'orientation': vo is UAX #50, Unicode 17.0; stands is whether the character is turned back upright in rotated text.",
+  "version": 1,
+  "spans": [
+    {
+      "name": "spaces inside the brackets",
+      "text": "\u182C\u1820\u1828 \u300A \u1828\u1823\u182E \u300B \u1824\u182F\u1824\u1830",
+      "limit": 14,
+      "spans": [[4, 11]]
+    },
+    {
+      "name": "two short words in one pair",
+      "text": "\u182C\u1820\u1828 \u300A\u1828\u1823\u182E \u1824\u182F\u1824\u1830\u300B \u182C\u1820\u1828",
+      "limit": 14,
+      "spans": [[4, 14]]
+    },
+    {
+      "name": "a suffix joined to the closing bracket by U+180E",
+      "text": "\u182C\u1820\u1828 \u300A\u1828\u1823\u182E\u300B\u180E\u1824\u1828 \u1824\u182F\u1824\u1830",
+      "limit": 14,
+      "spans": [[4, 12]]
+    },
+    {
+      "name": "a suffix joined by U+202F",
+      "text": "\u182C\u1820\u1828 \u300A\u1828\u1823\u182E\u300B\u202F\u1824\u1828 \u1824\u182F\u1824\u1830",
+      "limit": 14,
+      "spans": [[4, 12]]
+    },
+    {
+      "name": "a suffix written tight, with no connector",
+      "text": "\u182C\u1820\u1828 \u300A\u1828\u1823\u182E\u300B\u1824\u1828 \u1824\u182F\u1824\u1830",
+      "limit": 14,
+      "spans": [[4, 11]]
+    },
+    {
+      "name": "a suffix after a plain space is a word of its own",
+      "text": "\u182C\u1820\u1828 \u300A\u1828\u1823\u182E\u300B \u1824\u1828 \u1824\u182F\u1824\u1830",
+      "limit": 14,
+      "spans": [[4, 9]]
+    },
+    {
+      "name": "a word touching the opening bracket, a stop touching the closing one",
+      "text": "\u182C\u1820\u1828\u300A\u1828\u1823\u182E\u300B\u1803 \u1824\u182F\u1824\u1830",
+      "limit": 14,
+      "spans": [[0, 9]]
+    },
+    {
+      "name": "a group heavier than the limit keeps its first and last words",
+      "text": "\u182C\u1820\u1828 \u300A\u1828\u1823\u182E \u1824\u182F\u1824\u1830 \u182C\u1820\u1828 \u1828\u1823\u182E \u1824\u182F\u1824\u1830 \u182C\u1820\u1828\u300B\u180E\u1824\u1828 \u1828\u1823\u182E",
+      "limit": 14,
+      "spans": [[4, 8], [27, 34]]
+    },
+    {
+      "name": "the same with spaces inside the brackets",
+      "text": "\u182C\u1820\u1828 \u300A \u1828\u1823\u182E \u1824\u182F\u1824\u1830 \u182C\u1820\u1828 \u1828\u1823\u182E \u1824\u182F\u1824\u1830 \u182C\u1820\u1828 \u300B\u180E\u1824\u1828 \u1828\u1823\u182E",
+      "limit": 14,
+      "spans": [[4, 9], [28, 36]]
+    },
+    {
+      "name": "exactly the limit",
+      "text": "\u182C\u1820\u1828 \u300A\u1828\u1823\u182E \u1824\u182F\u1824\u1830 \u1828\u1823\u182E\u300B \u182C\u1820\u1828",
+      "limit": 14,
+      "spans": [[4, 18]]
+    },
+    {
+      "name": "one over the limit",
+      "text": "\u182C\u1820\u1828 \u300A\u1828\u1823\u182E \u1824\u182F\u1824\u1830 \u1828\u1823\u182E\u300B \u182C\u1820\u1828",
+      "limit": 13,
+      "spans": [[4, 8], [14, 18]]
+    },
+    {
+      "name": "limit 0 keeps brackets to their words alone",
+      "text": "\u182C\u1820\u1828 \u300A \u1828\u1823\u182E \u1824\u182F\u1824\u1830 \u300B \u182C\u1820\u1828",
+      "limit": 0,
+      "spans": [[4, 9], [10, 16]]
+    },
+    {
+      "name": "a short pair inside a long one",
+      "text": "\u300A\u1828\u1823\u182E (\u1824\u182F\u1824\u1830) \u182C\u1820\u1828 \u1828\u1823\u182E \u1824\u182F\u1824\u1830 \u182C\u1820\u1828\u300B \u1828\u1823\u182E",
+      "limit": 14,
+      "spans": [[0, 4], [5, 11], [25, 29]]
+    },
+    {
+      "name": "nested pairs with spaces",
+      "text": "\u182C\u1820\u1828 \u300A ( \u1828\u1823\u182E ) \u300B \u1824\u182F\u1824\u1830",
+      "limit": 14,
+      "spans": [[4, 15]]
+    },
+    {
+      "name": "two groups that touch, light enough for one column",
+      "text": "\u182C\u1820\u1828 \u300A\u1828\u1823\u182E\u300B\u300A\u1824\u182F\u1824\u1830\u300B \u182C\u1820\u1828",
+      "limit": 14,
+      "spans": [[4, 15]]
+    },
+    {
+      "name": "two groups that touch, too heavy together, part between them",
+      "text": "\u182C\u1820\u1828 \u300A\u1828\u1823\u182E \u1824\u182F\u1824\u1830\u300B\u300A\u182C\u1820\u1828 \u1824\u182F\u1824\u1830 \u1828\u1823\u182E\u300B \u182C\u1820\u1828",
+      "limit": 14,
+      "spans": [[4, 14], [14, 28]]
+    },
+    {
+      "name": "an opening bracket with no closing one",
+      "text": "\u182C\u1820\u1828 \u300A \u1828\u1823\u182E \u1824\u182F\u1824\u1830",
+      "limit": 14,
+      "spans": [[4, 9]]
+    },
+    {
+      "name": "a closing bracket with no opening one",
+      "text": "\u182C\u1820\u1828 \u1828\u1823\u182E \u300B \u1824\u182F\u1824\u1830",
+      "limit": 14,
+      "spans": [[4, 9]]
+    },
+    {
+      "name": "a line end parts a pair",
+      "text": "\u182C\u1820\u1828 \u300A\u1828\u1823\u182E\n\u1824\u182F\u1824\u1830\u300B \u182C\u1820\u1828",
+      "limit": 14,
+      "spans": [[4, 8], [9, 14]]
+    },
+    {
+      "name": "a line end after an opening bracket",
+      "text": "\u182C\u1820\u1828 \u300A\n\u1828\u1823\u182E \u1824\u182F\u1824\u1830\u300B",
+      "limit": 14,
+      "spans": [[4, 5], [10, 15]]
+    },
+    {
+      "name": "ASCII brackets with spaces inside",
+      "text": "\u182C\u1820\u1828 ( \u1828\u1823\u182E ) \u1824\u182F\u1824\u1830",
+      "limit": 14,
+      "spans": [[4, 11]]
+    },
+    {
+      "name": "square brackets and braces",
+      "text": "[\u1828\u1823\u182E \u1824\u182F\u1824\u1830] {\u182C\u1820\u1828 \u1828\u1823\u182E}",
+      "limit": 14,
+      "spans": [[0, 10], [11, 20]]
+    },
+    {
+      "name": "full-width brackets",
+      "text": "\u182C\u1820\u1828 \uFF08 \u1828\u1823\u182E \u1824\u182F\u1824\u1830 \uFF09 \u182C\u1820\u1828",
+      "limit": 14,
+      "spans": [[4, 16]]
+    },
+    {
+      "name": "corner brackets",
+      "text": "\u182C\u1820\u1828 \u300C\u1828\u1823\u182E \u1824\u182F\u1824\u1830\u300D \u182C\u1820\u1828",
+      "limit": 14,
+      "spans": [[4, 14]]
+    },
+    {
+      "name": "guillemets with spaces inside",
+      "text": "\u182C\u1820\u1828 \u00AB \u1828\u1823\u182E \u00BB \u1824\u182F\u1824\u1830",
+      "limit": 14,
+      "spans": [[4, 11]]
+    },
+    {
+      "name": "guillemets that point inward are left alone",
+      "text": "\u00BB\u1828\u1823\u182E\u00AB \u182C\u1820\u1828 \u00BB\u1824\u182F\u1824\u1830\u00AB \u1828\u1823\u182E",
+      "limit": 14,
+      "spans": []
+    },
+    {
+      "name": "curly quotation marks",
+      "text": "\u182C\u1820\u1828 \u201C\u1828\u1823\u182E \u1824\u182F\u1824\u1830\u201D \u182C\u1820\u1828",
+      "limit": 14,
+      "spans": [[4, 14]]
+    },
+    {
+      "name": "an apostrophe is no bracket",
+      "text": "it\u2019s \u1828\u1823\u182E",
+      "limit": 14,
+      "spans": []
+    },
+    {
+      "name": "an apostrophe inside brackets does not undo them",
+      "text": "(it\u2019s \u1828\u1823\u182E) \u1824\u182F\u1824\u1830",
+      "limit": 14,
+      "spans": [[0, 10]]
+    },
+    {
+      "name": "Latin inside",
+      "text": "\u182C\u1820\u1828 \u300A PDF \u300B \u1824\u182F\u1824\u1830",
+      "limit": 14,
+      "spans": [[4, 11]]
+    },
+    {
+      "name": "digits weigh two",
+      "text": "\u182C\u1820\u1828 \u300A 2026 \u300B (123456) \u1824\u182F\u1824\u1830",
+      "limit": 14,
+      "spans": [[4, 12], [13, 21]]
+    },
+    {
+      "name": "seven digits are over the limit, and still one word",
+      "text": "\u182C\u1820\u1828 ( 1234567 ) \u1824\u182F\u1824\u1830",
+      "limit": 14,
+      "spans": [[4, 15]]
+    },
+    {
+      "name": "ideographic spaces inside",
+      "text": "\u182C\u1820\u1828 \u300A\u3000\u1828\u1823\u182E\u3000\u300B \u1824\u182F\u1824\u1830",
+      "limit": 14,
+      "spans": [[4, 11]]
+    },
+    {
+      "name": "CJK inside brackets",
+      "text": "\u182C\u1820\u1828 \u300A\u6F22\u5B57\u300B \u1824\u182F\u1824\u1830",
+      "limit": 14,
+      "spans": [[4, 8]]
+    },
+    {
+      "name": "CJK around brackets stays free to break",
+      "text": "\u6F22\u5B57\u300A\u66F8\u540D\u300B\u6F22\u5B57",
+      "limit": 14,
+      "spans": [[2, 6]]
+    },
+    {
+      "name": "a long CJK title keeps its first and last characters",
+      "text": "\u6F22\u5B57\u300A\u66F8\u540D\u66F8\u540D\u66F8\u540D\u66F8\u540D\u66F8\u540D\u300B\u6F22\u5B57",
+      "limit": 14,
+      "spans": [[2, 4], [12, 14]]
+    },
+    {
+      "name": "CJK punctuation after a closing bracket stays with it",
+      "text": "\u6F22\u5B57\u300A\u66F8\u540D\u300B\u3002\u6F22\u5B57",
+      "limit": 14,
+      "spans": [[2, 7]]
+    },
+    {
+      "name": "offsets count UTF-16 units, past an emoji",
+      "text": "\uD83D\uDE00 \u300A\u1828\u1823\u182E\u300B \u182C\u1820\u1828",
+      "limit": 14,
+      "spans": [[3, 8]]
+    },
+    {
+      "name": "a flag is one character",
+      "text": "\u300A\uD83C\uDDF2\uD83C\uDDF3\uD83C\uDDF2\uD83C\uDDF3\u300B",
+      "limit": 0,
+      "spans": [[0, 5], [5, 10]]
+    },
+    {
+      "name": "a web address may still break after its slashes",
+      "text": "\u182C\u1820\u1828 ( https://example.com/a/long/way/to/a/page )",
+      "limit": 14,
+      "spans": [[4, 14], [42, 48]]
+    },
+    {
+      "name": "no brackets",
+      "text": "\u182C\u1820\u1828 \u1828\u1823\u182E \u1824\u182F\u1824\u1830",
+      "limit": 14,
+      "spans": []
+    },
+    { "name": "empty", "text": "", "limit": 14, "spans": [] }
+  ],
+  "breaks": [
+    {
+      "name": "a break before a closing bracket moves to the group",
+      "text": "\u182C\u1820\u1828 \u300A \u1828\u1823\u182E \u300B \u1824\u182F\u1824\u1830",
+      "limit": 14,
+      "lineStart": 0,
+      "suggested": 10,
+      "expected": 4
+    },
+    {
+      "name": "a break after an opening bracket moves to the group",
+      "text": "\u182C\u1820\u1828 \u300A \u1828\u1823\u182E \u300B \u1824\u182F\u1824\u1830",
+      "limit": 14,
+      "lineStart": 0,
+      "suggested": 6,
+      "expected": 4
+    },
+    {
+      "name": "a break between two words of a short group moves to it",
+      "text": "\u182C\u1820\u1828 \u300A\u1828\u1823\u182E \u1824\u182F\u1824\u1830\u300B \u182C\u1820\u1828",
+      "limit": 14,
+      "lineStart": 0,
+      "suggested": 9,
+      "expected": 4
+    },
+    {
+      "name": "a break between a bracket and a tight suffix moves to the group",
+      "text": "\u182C\u1820\u1828 \u300A\u1828\u1823\u182E\u300B\u1824\u1828 \u1824\u182F\u1824\u1830",
+      "limit": 14,
+      "lineStart": 0,
+      "suggested": 9,
+      "expected": 4
+    },
+    {
+      "name": "a break before a group stays",
+      "text": "\u182C\u1820\u1828 \u300A \u1828\u1823\u182E \u300B \u1824\u182F\u1824\u1830",
+      "limit": 14,
+      "lineStart": 0,
+      "suggested": 4,
+      "expected": 4
+    },
+    {
+      "name": "a break after a group stays",
+      "text": "\u182C\u1820\u1828 \u300A \u1828\u1823\u182E \u300B \u1824\u182F\u1824\u1830",
+      "limit": 14,
+      "lineStart": 0,
+      "suggested": 12,
+      "expected": 12
+    },
+    {
+      "name": "a group that begins the column and is longer than it breaks as suggested",
+      "text": "\u300A\u1828\u1823\u182E \u1824\u182F\u1824\u1830\u300B \u182C\u1820\u1828",
+      "limit": 14,
+      "lineStart": 0,
+      "suggested": 5,
+      "expected": 5
+    }
+  ],
+  "orientation": [
+    { "character": "(", "codePoint": "U+0028", "vo": "R", "stands": false },
+    { "character": ")", "codePoint": "U+0029", "vo": "R", "stands": false },
+    { "character": "[", "codePoint": "U+005B", "vo": "R", "stands": false },
+    { "character": "]", "codePoint": "U+005D", "vo": "R", "stands": false },
+    { "character": "{", "codePoint": "U+007B", "vo": "R", "stands": false },
+    { "character": "}", "codePoint": "U+007D", "vo": "R", "stands": false },
+    { "character": "\u00AB", "codePoint": "U+00AB", "vo": "R", "stands": false },
+    { "character": "\u00BB", "codePoint": "U+00BB", "vo": "R", "stands": false },
+    { "character": "\u2039", "codePoint": "U+2039", "vo": "R", "stands": false },
+    { "character": "\u203A", "codePoint": "U+203A", "vo": "R", "stands": false },
+    { "character": "\u2329", "codePoint": "U+2329", "vo": "Tr", "stands": false },
+    { "character": "\u232A", "codePoint": "U+232A", "vo": "Tr", "stands": false },
+    { "character": "\u3000", "codePoint": "U+3000", "vo": "U", "stands": true },
+    { "character": "\u3001", "codePoint": "U+3001", "vo": "Tu", "stands": true },
+    { "character": "\u3002", "codePoint": "U+3002", "vo": "Tu", "stands": true },
+    { "character": "\u3003", "codePoint": "U+3003", "vo": "U", "stands": true },
+    { "character": "\u3004", "codePoint": "U+3004", "vo": "U", "stands": true },
+    { "character": "\u3005", "codePoint": "U+3005", "vo": "U", "stands": true },
+    { "character": "\u3006", "codePoint": "U+3006", "vo": "U", "stands": true },
+    { "character": "\u3007", "codePoint": "U+3007", "vo": "U", "stands": true },
+    { "character": "\u3008", "codePoint": "U+3008", "vo": "Tr", "stands": false },
+    { "character": "\u3009", "codePoint": "U+3009", "vo": "Tr", "stands": false },
+    { "character": "\u300A", "codePoint": "U+300A", "vo": "Tr", "stands": false },
+    { "character": "\u300B", "codePoint": "U+300B", "vo": "Tr", "stands": false },
+    { "character": "\u300C", "codePoint": "U+300C", "vo": "Tr", "stands": false },
+    { "character": "\u300D", "codePoint": "U+300D", "vo": "Tr", "stands": false },
+    { "character": "\u300E", "codePoint": "U+300E", "vo": "Tr", "stands": false },
+    { "character": "\u300F", "codePoint": "U+300F", "vo": "Tr", "stands": false },
+    { "character": "\u3010", "codePoint": "U+3010", "vo": "Tr", "stands": false },
+    { "character": "\u3011", "codePoint": "U+3011", "vo": "Tr", "stands": false },
+    { "character": "\u3012", "codePoint": "U+3012", "vo": "U", "stands": true },
+    { "character": "\u3013", "codePoint": "U+3013", "vo": "U", "stands": true },
+    { "character": "\u3014", "codePoint": "U+3014", "vo": "Tr", "stands": false },
+    { "character": "\u3015", "codePoint": "U+3015", "vo": "Tr", "stands": false },
+    { "character": "\u3016", "codePoint": "U+3016", "vo": "Tr", "stands": false },
+    { "character": "\u3017", "codePoint": "U+3017", "vo": "Tr", "stands": false },
+    { "character": "\u3018", "codePoint": "U+3018", "vo": "Tr", "stands": false },
+    { "character": "\u3019", "codePoint": "U+3019", "vo": "Tr", "stands": false },
+    { "character": "\u301A", "codePoint": "U+301A", "vo": "Tr", "stands": false },
+    { "character": "\u301B", "codePoint": "U+301B", "vo": "Tr", "stands": false },
+    { "character": "\u301C", "codePoint": "U+301C", "vo": "Tr", "stands": false },
+    { "character": "\u301D", "codePoint": "U+301D", "vo": "Tr", "stands": false },
+    { "character": "\u301E", "codePoint": "U+301E", "vo": "Tr", "stands": false },
+    { "character": "\u301F", "codePoint": "U+301F", "vo": "Tr", "stands": false },
+    { "character": "\u3020", "codePoint": "U+3020", "vo": "U", "stands": true },
+    { "character": "\u3021", "codePoint": "U+3021", "vo": "U", "stands": true },
+    { "character": "\u3022", "codePoint": "U+3022", "vo": "U", "stands": true },
+    { "character": "\u3023", "codePoint": "U+3023", "vo": "U", "stands": true },
+    { "character": "\u3024", "codePoint": "U+3024", "vo": "U", "stands": true },
+    { "character": "\u3025", "codePoint": "U+3025", "vo": "U", "stands": true },
+    { "character": "\u3026", "codePoint": "U+3026", "vo": "U", "stands": true },
+    { "character": "\u3027", "codePoint": "U+3027", "vo": "U", "stands": true },
+    { "character": "\u3028", "codePoint": "U+3028", "vo": "U", "stands": true },
+    { "character": "\u3029", "codePoint": "U+3029", "vo": "U", "stands": true },
+    { "character": "\u3030", "codePoint": "U+3030", "vo": "Tr", "stands": false },
+    { "character": "\u3031", "codePoint": "U+3031", "vo": "U", "stands": true },
+    { "character": "\u3032", "codePoint": "U+3032", "vo": "U", "stands": true },
+    { "character": "\u3033", "codePoint": "U+3033", "vo": "U", "stands": true },
+    { "character": "\u3034", "codePoint": "U+3034", "vo": "U", "stands": true },
+    { "character": "\u3035", "codePoint": "U+3035", "vo": "U", "stands": true },
+    { "character": "\u3036", "codePoint": "U+3036", "vo": "U", "stands": true },
+    { "character": "\u3037", "codePoint": "U+3037", "vo": "U", "stands": true },
+    { "character": "\u3038", "codePoint": "U+3038", "vo": "U", "stands": true },
+    { "character": "\u3039", "codePoint": "U+3039", "vo": "U", "stands": true },
+    { "character": "\u303A", "codePoint": "U+303A", "vo": "U", "stands": true },
+    { "character": "\u303B", "codePoint": "U+303B", "vo": "U", "stands": true },
+    { "character": "\u303C", "codePoint": "U+303C", "vo": "U", "stands": true },
+    { "character": "\u303D", "codePoint": "U+303D", "vo": "U", "stands": true },
+    { "character": "\u303E", "codePoint": "U+303E", "vo": "U", "stands": true },
+    { "character": "\u303F", "codePoint": "U+303F", "vo": "U", "stands": true },
+    { "character": "\u3042", "codePoint": "U+3042", "vo": "U", "stands": true },
+    { "character": "\u30A0", "codePoint": "U+30A0", "vo": "Tr", "stands": false },
+    { "character": "\u30AB", "codePoint": "U+30AB", "vo": "U", "stands": true },
+    { "character": "\u30FB", "codePoint": "U+30FB", "vo": "U", "stands": true },
+    { "character": "\u30FC", "codePoint": "U+30FC", "vo": "Tr", "stands": false },
+    { "character": "\u3105", "codePoint": "U+3105", "vo": "U", "stands": true },
+    { "character": "\u4E00", "codePoint": "U+4E00", "vo": "U", "stands": true },
+    { "character": "\u6F22", "codePoint": "U+6F22", "vo": "U", "stands": true },
+    { "character": "\uAC00", "codePoint": "U+AC00", "vo": "U", "stands": true },
+    { "character": "\uFE10", "codePoint": "U+FE10", "vo": "U", "stands": true },
+    { "character": "\uFE17", "codePoint": "U+FE17", "vo": "U", "stands": true },
+    { "character": "\uFE18", "codePoint": "U+FE18", "vo": "U", "stands": true },
+    { "character": "\uFE35", "codePoint": "U+FE35", "vo": "U", "stands": true },
+    { "character": "\uFE36", "codePoint": "U+FE36", "vo": "U", "stands": true },
+    { "character": "\uFE3D", "codePoint": "U+FE3D", "vo": "U", "stands": true },
+    { "character": "\uFE3E", "codePoint": "U+FE3E", "vo": "U", "stands": true },
+    { "character": "\uFE50", "codePoint": "U+FE50", "vo": "Tu", "stands": true },
+    { "character": "\uFE59", "codePoint": "U+FE59", "vo": "Tr", "stands": false },
+    { "character": "\uFE5A", "codePoint": "U+FE5A", "vo": "Tr", "stands": false },
+    { "character": "\uFF01", "codePoint": "U+FF01", "vo": "Tu", "stands": true },
+    { "character": "\uFF02", "codePoint": "U+FF02", "vo": "U", "stands": true },
+    { "character": "\uFF03", "codePoint": "U+FF03", "vo": "U", "stands": true },
+    { "character": "\uFF04", "codePoint": "U+FF04", "vo": "U", "stands": true },
+    { "character": "\uFF05", "codePoint": "U+FF05", "vo": "U", "stands": true },
+    { "character": "\uFF06", "codePoint": "U+FF06", "vo": "U", "stands": true },
+    { "character": "\uFF07", "codePoint": "U+FF07", "vo": "U", "stands": true },
+    { "character": "\uFF08", "codePoint": "U+FF08", "vo": "Tr", "stands": false },
+    { "character": "\uFF09", "codePoint": "U+FF09", "vo": "Tr", "stands": false },
+    { "character": "\uFF0A", "codePoint": "U+FF0A", "vo": "U", "stands": true },
+    { "character": "\uFF0B", "codePoint": "U+FF0B", "vo": "U", "stands": true },
+    { "character": "\uFF0C", "codePoint": "U+FF0C", "vo": "Tu", "stands": true },
+    { "character": "\uFF0D", "codePoint": "U+FF0D", "vo": "R", "stands": false },
+    { "character": "\uFF0E", "codePoint": "U+FF0E", "vo": "Tu", "stands": true },
+    { "character": "\uFF0F", "codePoint": "U+FF0F", "vo": "U", "stands": true },
+    { "character": "\uFF10", "codePoint": "U+FF10", "vo": "U", "stands": true },
+    { "character": "\uFF11", "codePoint": "U+FF11", "vo": "U", "stands": true },
+    { "character": "\uFF12", "codePoint": "U+FF12", "vo": "U", "stands": true },
+    { "character": "\uFF13", "codePoint": "U+FF13", "vo": "U", "stands": true },
+    { "character": "\uFF14", "codePoint": "U+FF14", "vo": "U", "stands": true },
+    { "character": "\uFF15", "codePoint": "U+FF15", "vo": "U", "stands": true },
+    { "character": "\uFF16", "codePoint": "U+FF16", "vo": "U", "stands": true },
+    { "character": "\uFF17", "codePoint": "U+FF17", "vo": "U", "stands": true },
+    { "character": "\uFF18", "codePoint": "U+FF18", "vo": "U", "stands": true },
+    { "character": "\uFF19", "codePoint": "U+FF19", "vo": "U", "stands": true },
+    { "character": "\uFF1A", "codePoint": "U+FF1A", "vo": "Tr", "stands": false },
+    { "character": "\uFF1B", "codePoint": "U+FF1B", "vo": "Tr", "stands": false },
+    { "character": "\uFF1C", "codePoint": "U+FF1C", "vo": "R", "stands": false },
+    { "character": "\uFF1D", "codePoint": "U+FF1D", "vo": "R", "stands": false },
+    { "character": "\uFF1E", "codePoint": "U+FF1E", "vo": "R", "stands": false },
+    { "character": "\uFF1F", "codePoint": "U+FF1F", "vo": "Tu", "stands": true },
+    { "character": "\uFF20", "codePoint": "U+FF20", "vo": "U", "stands": true },
+    { "character": "\uFF21", "codePoint": "U+FF21", "vo": "U", "stands": true },
+    { "character": "\uFF22", "codePoint": "U+FF22", "vo": "U", "stands": true },
+    { "character": "\uFF23", "codePoint": "U+FF23", "vo": "U", "stands": true },
+    { "character": "\uFF24", "codePoint": "U+FF24", "vo": "U", "stands": true },
+    { "character": "\uFF25", "codePoint": "U+FF25", "vo": "U", "stands": true },
+    { "character": "\uFF26", "codePoint": "U+FF26", "vo": "U", "stands": true },
+    { "character": "\uFF27", "codePoint": "U+FF27", "vo": "U", "stands": true },
+    { "character": "\uFF28", "codePoint": "U+FF28", "vo": "U", "stands": true },
+    { "character": "\uFF29", "codePoint": "U+FF29", "vo": "U", "stands": true },
+    { "character": "\uFF2A", "codePoint": "U+FF2A", "vo": "U", "stands": true },
+    { "character": "\uFF2B", "codePoint": "U+FF2B", "vo": "U", "stands": true },
+    { "character": "\uFF2C", "codePoint": "U+FF2C", "vo": "U", "stands": true },
+    { "character": "\uFF2D", "codePoint": "U+FF2D", "vo": "U", "stands": true },
+    { "character": "\uFF2E", "codePoint": "U+FF2E", "vo": "U", "stands": true },
+    { "character": "\uFF2F", "codePoint": "U+FF2F", "vo": "U", "stands": true },
+    { "character": "\uFF30", "codePoint": "U+FF30", "vo": "U", "stands": true },
+    { "character": "\uFF31", "codePoint": "U+FF31", "vo": "U", "stands": true },
+    { "character": "\uFF32", "codePoint": "U+FF32", "vo": "U", "stands": true },
+    { "character": "\uFF33", "codePoint": "U+FF33", "vo": "U", "stands": true },
+    { "character": "\uFF34", "codePoint": "U+FF34", "vo": "U", "stands": true },
+    { "character": "\uFF35", "codePoint": "U+FF35", "vo": "U", "stands": true },
+    { "character": "\uFF36", "codePoint": "U+FF36", "vo": "U", "stands": true },
+    { "character": "\uFF37", "codePoint": "U+FF37", "vo": "U", "stands": true },
+    { "character": "\uFF38", "codePoint": "U+FF38", "vo": "U", "stands": true },
+    { "character": "\uFF39", "codePoint": "U+FF39", "vo": "U", "stands": true },
+    { "character": "\uFF3A", "codePoint": "U+FF3A", "vo": "U", "stands": true },
+    { "character": "\uFF3B", "codePoint": "U+FF3B", "vo": "Tr", "stands": false },
+    { "character": "\uFF3C", "codePoint": "U+FF3C", "vo": "U", "stands": true },
+    { "character": "\uFF3D", "codePoint": "U+FF3D", "vo": "Tr", "stands": false },
+    { "character": "\uFF3E", "codePoint": "U+FF3E", "vo": "U", "stands": true },
+    { "character": "\uFF3F", "codePoint": "U+FF3F", "vo": "Tr", "stands": false },
+    { "character": "\uFF40", "codePoint": "U+FF40", "vo": "U", "stands": true },
+    { "character": "\uFF41", "codePoint": "U+FF41", "vo": "U", "stands": true },
+    { "character": "\uFF42", "codePoint": "U+FF42", "vo": "U", "stands": true },
+    { "character": "\uFF43", "codePoint": "U+FF43", "vo": "U", "stands": true },
+    { "character": "\uFF44", "codePoint": "U+FF44", "vo": "U", "stands": true },
+    { "character": "\uFF45", "codePoint": "U+FF45", "vo": "U", "stands": true },
+    { "character": "\uFF46", "codePoint": "U+FF46", "vo": "U", "stands": true },
+    { "character": "\uFF47", "codePoint": "U+FF47", "vo": "U", "stands": true },
+    { "character": "\uFF48", "codePoint": "U+FF48", "vo": "U", "stands": true },
+    { "character": "\uFF49", "codePoint": "U+FF49", "vo": "U", "stands": true },
+    { "character": "\uFF4A", "codePoint": "U+FF4A", "vo": "U", "stands": true },
+    { "character": "\uFF4B", "codePoint": "U+FF4B", "vo": "U", "stands": true },
+    { "character": "\uFF4C", "codePoint": "U+FF4C", "vo": "U", "stands": true },
+    { "character": "\uFF4D", "codePoint": "U+FF4D", "vo": "U", "stands": true },
+    { "character": "\uFF4E", "codePoint": "U+FF4E", "vo": "U", "stands": true },
+    { "character": "\uFF4F", "codePoint": "U+FF4F", "vo": "U", "stands": true },
+    { "character": "\uFF50", "codePoint": "U+FF50", "vo": "U", "stands": true },
+    { "character": "\uFF51", "codePoint": "U+FF51", "vo": "U", "stands": true },
+    { "character": "\uFF52", "codePoint": "U+FF52", "vo": "U", "stands": true },
+    { "character": "\uFF53", "codePoint": "U+FF53", "vo": "U", "stands": true },
+    { "character": "\uFF54", "codePoint": "U+FF54", "vo": "U", "stands": true },
+    { "character": "\uFF55", "codePoint": "U+FF55", "vo": "U", "stands": true },
+    { "character": "\uFF56", "codePoint": "U+FF56", "vo": "U", "stands": true },
+    { "character": "\uFF57", "codePoint": "U+FF57", "vo": "U", "stands": true },
+    { "character": "\uFF58", "codePoint": "U+FF58", "vo": "U", "stands": true },
+    { "character": "\uFF59", "codePoint": "U+FF59", "vo": "U", "stands": true },
+    { "character": "\uFF5A", "codePoint": "U+FF5A", "vo": "U", "stands": true },
+    { "character": "\uFF5B", "codePoint": "U+FF5B", "vo": "Tr", "stands": false },
+    { "character": "\uFF5C", "codePoint": "U+FF5C", "vo": "Tr", "stands": false },
+    { "character": "\uFF5D", "codePoint": "U+FF5D", "vo": "Tr", "stands": false },
+    { "character": "\uFF5E", "codePoint": "U+FF5E", "vo": "Tr", "stands": false },
+    { "character": "\uFF5F", "codePoint": "U+FF5F", "vo": "Tr", "stands": false },
+    { "character": "\uFF60", "codePoint": "U+FF60", "vo": "Tr", "stands": false },
+    { "character": "\uFF66", "codePoint": "U+FF66", "vo": "R", "stands": false },
+    { "character": "\uFF71", "codePoint": "U+FF71", "vo": "R", "stands": false },
+    { "character": "\uFFE3", "codePoint": "U+FFE3", "vo": "Tr", "stands": false },
+    { "character": "\uFFE5", "codePoint": "U+FFE5", "vo": "U", "stands": true },
+    { "character": "\u1820", "codePoint": "U+1820", "vo": "R", "stands": false },
+    { "character": "A", "codePoint": "U+0041", "vo": "R", "stands": false },
+    { "character": "\u0410", "codePoint": "U+0410", "vo": "R", "stands": false },
+    { "character": "0", "codePoint": "U+0030", "vo": "R", "stands": false },
+    { "character": "\uD83D\uDE00", "codePoint": "U+1F600", "vo": "U", "stands": true }
+  ]
+}

@@ -1,3 +1,5 @@
+import { type Span, TOGETHER_LIMIT, unbreakableSpans } from './brackets.js';
+
 export type RunKind = 'mongolian' | 'latin' | 'cyrillic' | 'digits' | 'upright' | 'other';
 
 export interface Run {
@@ -8,13 +10,28 @@ export interface Run {
   end: number;
 }
 
+/** CJK, kana, Hangul, emoji, and the punctuation set among them. */
+const CJK_OR_EMOJI =
+  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Bopomofo}\p{Script=Yi}\p{Extended_Pictographic}\p{Emoji_Modifier}\p{Regional_Indicator}\u2FF0-\u303F\u3099-\u309C\u30A0\u30FB\u30FC\u3190-\u319F\u31C0-\u31EF\u3200-\u33FF\u4DC0-\u4DFF\uFE10-\uFE19\uFE30-\uFE48\uFE50-\uFE6B\uFF01-\uFFEE]/u;
 /**
- * Characters that stand upright in vertical text by default (UAX #50 `vo=U`
- * and the CJK punctuation that has vertical forms). Many of them have
- * Script=Common, so they are tested before the Common/Inherited merge.
+ * The ones among them that turn with the line (UAX #50 `vo=Tr` and `vo=R`, Unicode 17.0):
+ * brackets, dashes, the long vowel mark, colons, and half-width forms.
  */
-const UPRIGHT =
-  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Bopomofo}\p{Extended_Pictographic}\p{Emoji_Modifier}\p{Regional_Indicator}　-〿！-｠￠-￦]/u;
+const TURNS =
+  /[\u3008-\u3011\u3014-\u301F\u3030\u30A0\u30FC\uFE58-\uFE5E\uFE63-\uFE66\uFF08\uFF09\uFF0D\uFF1A-\uFF1E\uFF3B\uFF3D\uFF3F\uFF5B-\uFFDF\uFFE3\uFFE8-\uFFEE]/;
+
+/**
+ * Whether a character stands upright in a column, where text is turned by hand: CJK, kana,
+ * Hangul, emoji and their punctuation, but not the brackets and dashes among them, which turn
+ * with the line. Give it a character with its marks and selectors, or the first of them.
+ */
+export function standsUpright(character: string): boolean {
+  const first = String.fromCodePoint(character.codePointAt(0) ?? 0);
+  return CJK_OR_EMOJI.test(first) && !TURNS.test(first);
+}
+
+/** Half-width kana and Hangul lie on their side, as Latin does. */
+const HALFWIDTH = /[\uFF66-\uFF9D\uFFA0-\uFFDC]/;
 const DIGIT = /[0-9]/;
 /** Separators that stay inside a number when a digit follows: 3.5, 1,000, 12:30. */
 const NUMBER_JOINER = /[.,:]/;
@@ -23,9 +40,17 @@ const LATIN = /\p{Script=Latin}/u;
 const CYRILLIC = /\p{Script=Cyrillic}/u;
 /** Spaces, punctuation, joiners, variation selectors: they belong to the run around them. */
 const NEUTRAL = /[\p{Script=Common}\p{Script=Inherited}]/u;
+/** The only neutrals an upright run takes: turned back with it, a bracket would face the wrong way. */
+const FACELESS = /^[\s\p{M}\p{Default_Ignorable_Code_Point}]*$/u;
+/** Brackets and spaces at the edges of a word that stands up do not stand with it. */
+const EDGES = /^([\s\p{Ps}\p{Pe}\p{Pi}\p{Pf}]*)([\s\S]*?)([\s\p{Ps}\p{Pe}\p{Pi}\p{Pf}]*)$/u;
+/** Brackets UAX #50 lets a font draw with a vertical glyph (`vo=Tr`). */
+const TURNING_BRACKETS =
+  /([\u2329\u232A\u3008-\u3011\u3014-\u301B\uFE59-\uFE5E\uFF08\uFF09\uFF3B\uFF3D\uFF5B\uFF5D\uFF5F\uFF60]+)/;
 
 function classify(ch: string): RunKind | null {
-  if (UPRIGHT.test(ch)) return 'upright';
+  if (standsUpright(ch)) return 'upright';
+  if (HALFWIDTH.test(ch)) return 'other';
   if (DIGIT.test(ch)) return 'digits';
   if (MONGOLIAN.test(ch)) return 'mongolian';
   if (LATIN.test(ch)) return 'latin';
@@ -88,7 +113,9 @@ export function segment(text: string): Run[] {
 
     if (kind === null) {
       // After a number, punctuation and spaces go forward instead, so "12, " doesn't combine as one box.
-      if (last && last.kind !== 'digits' && pending === '') {
+      if (last?.kind === 'upright' && pending === '' && !FACELESS.test(ch)) {
+        runs.push({ kind: 'other', text: ch, start: offset, end: offset + ch.length });
+      } else if (last && last.kind !== 'digits' && pending === '') {
         last.text += ch;
         last.end = offset + ch.length;
       } else {
@@ -100,7 +127,7 @@ export function segment(text: string): Run[] {
       last.end = offset + ch.length;
     } else {
       // Neutrals never lead a number either: they become their own run.
-      if (pending && kind === 'digits') {
+      if (pending && (kind === 'digits' || (kind === 'upright' && !FACELESS.test(pending)))) {
         runs.push({ kind: 'other', text: pending, start: pendingStart, end: offset });
         pending = '';
       }
@@ -125,8 +152,10 @@ export function segment(text: string): Run[] {
  * - `combine`: `text-combine-upright: all`, one em box; only sane for 1–2 characters.
  * - `upright`: each character stacked upright.
  * - `horizontal`: a small horizontal-tb island, read like a label.
+ * - `sideways`: turned a quarter clockwise whatever the font offers; only for
+ *   brackets, and only where `OrientationPolicy.brackets` asks.
  */
-export type Orientation = 'native' | 'combine' | 'upright' | 'horizontal';
+export type Orientation = 'native' | 'combine' | 'upright' | 'horizontal' | 'sideways';
 
 export interface OrientationPolicy {
   /** Digit runs of at most this many characters are combined. Default 2. */
@@ -137,6 +166,11 @@ export interface OrientationPolicy {
   uprightLatin: number;
   /** Cyrillic runs of at most this many letters stand upright. Default 0 (never). */
   uprightCyrillic: number;
+  /**
+   * `sideways` turns brackets such as U+300A and U+FF08 by hand, for a font with no vertical
+   * glyph for them: some engines stand such a bracket up unturned. Default `native`.
+   */
+  brackets?: 'native' | 'sideways';
 }
 
 export const defaultPolicy: OrientationPolicy = {
@@ -147,14 +181,14 @@ export const defaultPolicy: OrientationPolicy = {
 };
 
 export function orient(run: Run, policy: OrientationPolicy = defaultPolicy): Orientation {
-  const length = Array.from(run.text.trim()).length;
+  const length = () => Array.from(EDGES.exec(run.text)?.[2] ?? '').length;
   switch (run.kind) {
     case 'digits':
-      return length <= policy.combineDigits ? 'combine' : policy.longDigits;
+      return length() <= policy.combineDigits ? 'combine' : policy.longDigits;
     case 'latin':
-      return length <= policy.uprightLatin ? 'upright' : 'native';
+      return length() <= policy.uprightLatin ? 'upright' : 'native';
     case 'cyrillic':
-      return length <= policy.uprightCyrillic ? 'upright' : 'native';
+      return length() <= policy.uprightCyrillic ? 'upright' : 'native';
     default:
       return 'native';
   }
@@ -166,13 +200,21 @@ export interface OrientedRun {
 }
 
 /**
- * Runs ready to render: whitespace at a turned run's edges stays outside it
- * (an upright space takes a full em), and neighbouring `native` text is merged
+ * Runs ready to render: whitespace and brackets at a turned run's edges stay
+ * outside it (an upright space takes a full em, and a bracket turns), and neighbouring `native` text is merged
  * into one piece, so it is shaped as one.
  */
 export function orientRuns(text: string, policy: OrientationPolicy = defaultPolicy): OrientedRun[] {
   const out: OrientedRun[] = [];
   const push = (t: string, orientation: Orientation) => {
+    if (!t) return;
+    if (orientation === 'native' && policy.brackets === 'sideways') {
+      t.split(TURNING_BRACKETS).forEach((part, i) => {
+        add(part, i % 2 === 1 ? 'sideways' : 'native');
+      });
+    } else add(t, orientation);
+  };
+  const add = (t: string, orientation: Orientation) => {
     if (!t) return;
     const last = out.at(-1);
     if (last && orientation === 'native' && last.orientation === 'native') last.text += t;
@@ -184,10 +226,47 @@ export function orientRuns(text: string, policy: OrientationPolicy = defaultPoli
       push(run.text, o);
       continue;
     }
-    const [, lead = '', core = '', trail = ''] = /^(\s*)([\s\S]*?)(\s*)$/.exec(run.text) ?? [];
+    const [, lead = '', core = '', trail = ''] = EDGES.exec(run.text) ?? [];
     push(lead, 'native');
     push(core, o);
     push(trail, 'native');
   }
   return out;
+}
+
+export interface RunGroup {
+  /** Whether a column may not break inside it. */
+  together: boolean;
+  runs: OrientedRun[];
+}
+
+/**
+ * `orientRuns()` cut where the spans of `unbreakableSpans()` begin and end, ready to render:
+ * each group that is `together` goes in one element with the class `vui-together`.
+ */
+export function groupRuns(
+  text: string,
+  policy: OrientationPolicy = defaultPolicy,
+  limit: number = TOGETHER_LIMIT,
+): RunGroup[] {
+  const spans: Span[] = unbreakableSpans(text, limit);
+  const groups: RunGroup[] = [];
+  let next = 0;
+  let at = 0;
+  for (const { text: t, orientation } of orientRuns(text, policy)) {
+    const end = at + t.length;
+    while (at < end) {
+      while ((spans[next]?.end ?? Number.POSITIVE_INFINITY) <= at) next++;
+      const span = spans[next];
+      const together = span !== undefined && span.start <= at;
+      const to = Math.min(end, (together ? span.end : span?.start) ?? end);
+      const piece = { text: text.slice(at, to), orientation };
+      const last = groups.at(-1);
+      if (last && last.together === together && !(together && span.start === at)) {
+        last.runs.push(piece);
+      } else groups.push({ together, runs: [piece] });
+      at = to;
+    }
+  }
+  return groups;
 }

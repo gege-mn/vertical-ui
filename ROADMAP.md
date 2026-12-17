@@ -7,7 +7,12 @@
 - `vertical-ui.css`, `<vui-text>`, `<vui-scroller>`, `orientRuns()`,
   `measureSpine()`/`applySpine()`, `showSpines()`.
 
-## 0.2
+## 0.2: brackets (prepared)
+
+- Spec page `brackets.md` and its JSON fixture; `unbreakableSpans()`,
+  `adjustBreak()`, `groupRuns()`, `standsUpright()`.
+
+## 0.3
 
 - `examples/`: one minimal page per spec page, which doubles as the geometry
   test fixture.

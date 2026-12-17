@@ -44,6 +44,37 @@ describe('segment', () => {
     expect(kinds('！👍🏽')).toEqual([['upright', '！👍🏽']]);
   });
 
+  it('never puts a bracket in an upright run, which a rotated drawing turns back', () => {
+    expect(kinds('\u300A\u6F22\u300B')).toEqual([
+      ['other', '\u300A'],
+      ['upright', '\u6F22'],
+      ['other', '\u300B'],
+    ]);
+    expect(kinds('\uFF08\u6F22\uFF09')).toEqual([
+      ['other', '\uFF08'],
+      ['upright', '\u6F22'],
+      ['other', '\uFF09'],
+    ]);
+    expect(kinds('\u6F22 (abc)')).toEqual([
+      ['upright', '\u6F22 '],
+      ['other', '('],
+      ['latin', 'abc)'],
+    ]);
+  });
+
+  it('keeps a bracket in the run of the Mongolian word it touches', () => {
+    expect(kinds(`\u300A${MONGOL}\u300B`)).toEqual([['mongolian', `\u300A${MONGOL}\u300B`]]);
+  });
+
+  it('turns the long vowel mark and half-width kana', () => {
+    expect(kinds('\u30AB\u30FC\u30C9')).toEqual([
+      ['upright', '\u30AB'],
+      ['other', '\u30FC'],
+      ['upright', '\u30C9'],
+    ]);
+    expect(kinds('\uFF76\uFF85')).toEqual([['other', '\uFF76\uFF85']]);
+  });
+
   it('covers the source exactly', () => {
     const text = ` ${MONGOL}, abc 12 カナ。`;
     const runs = segment(text);
@@ -82,6 +113,14 @@ describe('orientRuns', () => {
       { text: ' ', orientation: 'native' },
       { text: '\u0424\u041C', orientation: 'upright' },
       { text: ` ${MONGOL}`, orientation: 'native' },
+    ]);
+  });
+
+  it('leaves the brackets around a word that stands up lying', () => {
+    expect(orientRuns('(OK)', { ...defaultPolicy, uprightLatin: 3 })).toEqual([
+      { text: '(', orientation: 'native' },
+      { text: 'OK', orientation: 'upright' },
+      { text: ')', orientation: 'native' },
     ]);
   });
 

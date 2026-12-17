@@ -22,7 +22,7 @@ shifts it by the spine offset `applySpine()` measured. See
 - **[skills/vertical-ui](skills/vertical-ui/SKILL.md)**: the spec as an agent
   skill. [llms.txt](llms.txt) indexes it for other tools.
 
-Status: 0.1, the layout core. Verified in Chromium; Firefox and Safari are
+Status: 0.2, the layout core and brackets. Verified in Chromium; Firefox and Safari are
 untested. See [ROADMAP.md](ROADMAP.md).
 
 ## Install
@@ -59,9 +59,12 @@ await applySpine(); // sets --vui-spine for the Mongolian font
 | Export | What it does |
 |---|---|
 | `vertical-ui.css` | `.vui-mongolian`, run classes, `.vui-spine-centered`, `.vui-on-spine`, scroller base (all in `@layer vui`) |
-| `<vui-text>` | Vertical text that turns each run (digits, Latin, CJK) the right way |
+| `<vui-text>` | Vertical text that turns each run (digits, Latin, CJK) the right way and leaves no bracket alone at a column's end |
 | `<vui-scroller>` | Horizontal canvas; maps the mouse wheel and keys sideways |
 | `orientRuns()` | Text split into runs with an orientation each, ready for any framework to render |
+| `groupRuns()` | The same runs, with the stretches no column may break inside |
+| `unbreakableSpans()`, `adjustBreak()` | The same rule for canvas, SVG and native typesetters ([cases as JSON](spec/fixtures/brackets.json)) |
+| `standsUpright()` | Which characters to turn back in rotated drawing |
 | `segment()`, `orient()` | The two steps under `orientRuns()` |
 | `measureSpine()`, `applySpine()` | A font's spine offset, written to `--vui-spine` |
 | `/debug` → `showSpines()` | Development aid: draws every vertical Mongolian column's measured spine |

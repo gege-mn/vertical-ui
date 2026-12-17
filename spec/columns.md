@@ -12,9 +12,10 @@ scrollbar and no warning.
   needs a definite line length (height); without one it grows to fit its
   content.
 - A block of several columns with no definite width resolves to one column.
-- A Mongolian word cannot break. Breaks happen only at spaces; MVS and FVS are
-  not break points. When the longest word is longer than the column, it
-  overflows downward, silently.
+- A Mongolian word cannot break. Breaks happen only at spaces, also the ones
+  beside a bracket ([brackets.md](brackets.md)); MVS and FVS are not break
+  points. When the longest word is longer than the column, it overflows
+  downward, silently.
 
 ## Rules
 

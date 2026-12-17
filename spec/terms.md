@@ -27,6 +27,7 @@ descent. The line box is centred on it.
 
 **Sideways / upright.** Under `text-orientation: mixed`, Mongolian, Latin and
 Cyrillic glyphs are drawn sideways (turned a quarter turn clockwise); CJK,
-kana, Hangul, emoji and fullwidth forms stand upright (Unicode UAX #50).
+kana, Hangul, emoji and most fullwidth forms stand upright (Unicode UAX #50).
+Brackets turn with the line.
 
 **Canvas.** The horizontally scrolling surface that holds a vertical page.

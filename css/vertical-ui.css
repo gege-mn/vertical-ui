@@ -33,6 +33,24 @@
     text-orientation: upright;
   }
 
+  /* A quarter turn whatever the font offers: for a bracket the font has no vertical glyph for. */
+  .vui-sideways {
+    text-orientation: sideways;
+  }
+
+  /* A bracket with its word, or a short bracketed group: no column ends inside it. */
+  .vui-together {
+    white-space: nowrap;
+  }
+
+  /* Keeps the spaces and line ends of a `pre-wrap` parent, which `white-space` would collapse. */
+  @supports (text-wrap-mode: nowrap) {
+    .vui-together {
+      white-space: inherit;
+      text-wrap-mode: nowrap;
+    }
+  }
+
   .vui-horizontal {
     writing-mode: horizontal-tb;
     display: inline-block;

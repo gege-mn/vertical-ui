@@ -1,19 +1,43 @@
-import { defaultPolicy, type Orientation, type OrientationPolicy, orientRuns } from '../runs.js';
+import { TOGETHER_LIMIT } from '../brackets.js';
+import {
+  defaultPolicy,
+  groupRuns,
+  type Orientation,
+  type OrientationPolicy,
+  type OrientedRun,
+} from '../runs.js';
 
 const CLASS: Record<Exclude<Orientation, 'native'>, string> = {
   combine: 'vui-combine',
   upright: 'vui-upright',
   horizontal: 'vui-horizontal',
+  sideways: 'vui-sideways',
 };
 
-/** Builds nodes for `text`, wrapping only the runs whose orientation must change. */
-export function orientedNodes(text: string, policy: OrientationPolicy = defaultPolicy): Node[] {
-  return orientRuns(text, policy).map(({ text: t, orientation }) => {
-    if (orientation === 'native') return document.createTextNode(t);
+function runNode({ text, orientation }: OrientedRun): Node {
+  if (orientation === 'native') return document.createTextNode(text);
+  const span = document.createElement('span');
+  span.className = CLASS[orientation];
+  span.textContent = text;
+  return span;
+}
+
+/**
+ * Builds nodes for `text`, wrapping only the runs whose orientation must change and the
+ * stretches no column may break inside.
+ */
+export function orientedNodes(
+  text: string,
+  policy: OrientationPolicy = defaultPolicy,
+  limit: number = TOGETHER_LIMIT,
+): Node[] {
+  return groupRuns(text, policy, limit).flatMap(({ together, runs }) => {
+    const nodes = runs.map(runNode);
+    if (!together) return nodes;
     const span = document.createElement('span');
-    span.className = CLASS[orientation];
-    span.textContent = t;
-    return span;
+    span.className = 'vui-together';
+    span.append(...nodes);
+    return [span];
   });
 }
 
@@ -26,7 +50,14 @@ export function orientedNodes(text: string, policy: OrientationPolicy = defaultP
  * framework that keeps rendering children into it will fight it.
  */
 export class VuiText extends HTMLElement {
-  static observedAttributes = ['text', 'combine-digits', 'upright-latin', 'upright-cyrillic'];
+  static observedAttributes = [
+    'text',
+    'combine-digits',
+    'upright-latin',
+    'upright-cyrillic',
+    'brackets',
+    'together',
+  ];
   #text: string | null = null;
 
   get text(): string {
@@ -46,20 +77,23 @@ export class VuiText extends HTMLElement {
     if (this.isConnected) this.#render();
   }
 
+  #number(attr: string, fallback: number): number {
+    const v = Number.parseInt(this.getAttribute(attr) ?? '', 10);
+    return Number.isNaN(v) ? fallback : v;
+  }
+
   #policy(): OrientationPolicy {
-    const n = (attr: string, fallback: number) => {
-      const v = Number.parseInt(this.getAttribute(attr) ?? '', 10);
-      return Number.isNaN(v) ? fallback : v;
-    };
     return {
       ...defaultPolicy,
-      combineDigits: n('combine-digits', defaultPolicy.combineDigits),
-      uprightLatin: n('upright-latin', defaultPolicy.uprightLatin),
-      uprightCyrillic: n('upright-cyrillic', defaultPolicy.uprightCyrillic),
+      combineDigits: this.#number('combine-digits', defaultPolicy.combineDigits),
+      uprightLatin: this.#number('upright-latin', defaultPolicy.uprightLatin),
+      uprightCyrillic: this.#number('upright-cyrillic', defaultPolicy.uprightCyrillic),
+      brackets: this.getAttribute('brackets') === 'sideways' ? 'sideways' : 'native',
     };
   }
 
   #render(): void {
-    this.replaceChildren(...orientedNodes(this.text, this.#policy()));
+    const limit = this.#number('together', TOGETHER_LIMIT);
+    this.replaceChildren(...orientedNodes(this.text, this.#policy(), limit));
   }
 }

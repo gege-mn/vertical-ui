@@ -3,7 +3,7 @@
 ## Problem
 
 Latin letters, hyphens or quotes inside Mongolian text appear in a different
-font at the wrong weight. Bold Mongolian looks smeared. Upright marks (？！《）
+font at the wrong weight. Bold Mongolian looks smeared. Upright marks (？！）
 sit low and collide with the next word. Text renders differently on Android,
 Windows and macOS.
 
@@ -18,6 +18,8 @@ Windows and macOS.
   or with wrong ones, they sit at the wrong height in the column. Different
   builds of one font can differ here: one may carry `vhea`/`vmtx` while
   another has none.
+- Some fonts have no vertical glyph for brackets such as 《》, which an engine
+  may then leave unturned: see [brackets.md](brackets.md).
 - Android ships no Mongolian font, and system copies elsewhere are old
   versions that shape differently.
 

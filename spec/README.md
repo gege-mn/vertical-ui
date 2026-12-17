@@ -32,6 +32,7 @@ prefers, it is a MAY or it does not belong here.
 | [page-model.md](page-model.md) | Which way columns go, and what scrolls | 0.1 |
 | [spine.md](spine.md) | Icons, bullets and boxes don't line up with the text | 0.1 |
 | [orientation.md](orientation.md) | Latin, digits, CJK, emoji and punctuation lie the wrong way | 0.1 |
+| [brackets.md](brackets.md) | A bracket is left alone at a column's end, or faces the wrong way | 0.2 |
 | [columns.md](columns.md) | Columns collapse, clip or overflow silently | 0.1 |
 | [logical-directions.md](logical-directions.md) | Margins, alignment and grids turn sideways | 0.1 |
 | [shaping-safe-styling.md](shaping-safe-styling.md) | Styling a word changes its letter shapes | 0.1 |
@@ -40,6 +41,8 @@ prefers, it is a MAY or it does not belong here.
 | [small-screens.md](small-screens.md) | Notches, landscape phones, short windows | 0.1 |
 
 Planned pages are listed in [../ROADMAP.md](../ROADMAP.md).
+
+`fixtures/` holds test cases as JSON, for implementations in other languages.
 
 ## Writing a page
 

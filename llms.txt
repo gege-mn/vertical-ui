@@ -9,6 +9,7 @@
 - [Page model](spec/page-model.md): vertical-lr, horizontal canvas
 - [Spine](spec/spine.md): aligning icons and controls to the text's stem
 - [Orientation](spec/orientation.md): Latin, digits, CJK, emoji, punctuation
+- [Brackets](spec/brackets.md): no bracket alone at a column's end, short groups kept whole, how brackets turn; cases for any language in [fixtures/brackets.json](spec/fixtures/brackets.json)
 - [Columns](spec/columns.md): sizing, clipping, silent overflow
 - [Logical directions](spec/logical-directions.md): what margins and alignment mean in vertical-lr
 - [Shaping-safe styling](spec/shaping-safe-styling.md): highlights, links, fades

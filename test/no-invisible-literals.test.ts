@@ -15,7 +15,7 @@ function walk(dir: string): string[] {
     if (SKIP.has(name)) return [];
     const path = join(dir, name);
     if (statSync(path).isDirectory()) return walk(path);
-    return /\.(ts|md|css|html|txt|svelte)$/.test(name) ? [path] : [];
+    return /\.(ts|md|css|html|txt|svelte|json)$/.test(name) ? [path] : [];
   });
 }
 

@@ -9,7 +9,10 @@ prepared.
   `spec/README.md` (Problem, Why, Rules with MUST/SHOULD/MAY, Code, Test,
   Status). The code follows the spec; if they disagree, fix one in the same
   change.
-- `src/`: zero runtime dependencies. Pure logic (`runs.ts`, `spine.ts`) is
+- `spec/fixtures/`: test cases as JSON, published with the spec, for
+  implementations in other languages. Non-ASCII is written as `\u` escapes. A
+  change to a rule changes its cases in the same commit.
+- `src/`: zero runtime dependencies. Pure logic (`runs.ts`, `brackets.ts`, `spine.ts`) is
   unit-tested in `test/`; the elements (`src/elements/`) stay thin over it.
 - `src/index.ts`, the main entry, must stay safe to import during server
   rendering: nothing touches `document`, `customElements` or `HTMLElement` at
