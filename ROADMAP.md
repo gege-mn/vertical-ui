@@ -7,7 +7,7 @@
 - `vertical-ui.css`, `<vui-text>`, `<vui-scroller>`, `orientRuns()`,
   `measureSpine()`/`applySpine()`, `showSpines()`.
 
-## 0.2: brackets (prepared)
+## 0.2: brackets (released)
 
 - Spec page `brackets.md` and its JSON fixture; `unbreakableSpans()`,
   `adjustBreak()`, `groupRuns()`, `standsUpright()`.

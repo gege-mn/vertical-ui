@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 — unreleased
+## 0.2.0 — 2026-12-18
 
 Brackets: none left alone at a column's end or head, and none facing the wrong
 way. New spec page `brackets.md`, with cases for any language in
